@@ -1,0 +1,1352 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Early Childhood Caries &amp; Rampant Caries</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%A6%B7%3C/text%3E%3C/svg%3E">
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            clinical: {
+              bg: '#090f1a',
+              surface: '#0f172a',
+              card: '#131e35',
+              border: '#1e2f4f',
+              accent: '#14b8a6',
+              accentHover: '#0d9488',
+              cyan: '#22d3ee',
+            },
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      background-color: #090f1a;
+      background-image:
+        radial-gradient(circle at 15% 15%, rgba(20, 184, 166, 0.08), transparent 35%),
+        radial-gradient(circle at 85% 85%, rgba(34, 211, 238, 0.07), transparent 35%);
+      color: #e2e8f0;
+      min-height: 100vh;
+    }
+
+    /* Smooth fade transitions for screens */
+    .screen {
+      animation: fadeIn 0.3s ease-out;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Custom toggle switch */
+    .toggle-checkbox:checked + .toggle-label {
+      background-color: #14b8a6;
+    }
+    .toggle-checkbox:checked + .toggle-label .toggle-dot {
+      transform: translateX(1.25rem);
+    }
+
+    /* Option hover & selection styles */
+    .option-btn {
+      transition: all 0.18s ease;
+    }
+    .option-btn:hover:not(:disabled) {
+      border-color: rgba(45, 212, 191, 0.65);
+      background-color: rgba(20, 184, 166, 0.08);
+      transform: translateY(-1px);
+    }
+
+    /* Circular progress animation */
+    #score-ring-circle {
+      transition: stroke-dashoffset 1s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Subtle scrollbar for dark theme */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #090f1a;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1e2f4f;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #334155;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-teal-500/30 selection:text-teal-200">
+  <!-- Main App Container -->
+  <div class="min-h-screen w-full max-w-4xl mx-auto px-4 py-6 sm:px-6 sm:py-10 flex flex-col justify-between">
+    <!-- Top Branding Bar (subtle on active/results) -->
+    <header class="flex items-center justify-between mb-6 pb-4 border-b border-slate-800/80">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-teal-500 to-cyan-500 flex items-center justify-center shadow-lg shadow-teal-500/20 shrink-0">
+          <!-- Tooth / Medical Cross SVG Icon -->
+          <svg class="w-6 h-6 text-slate-950" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+          </svg>
+        </div>
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-wider text-teal-400">Pediatric Dentistry Exam Prep</p>
+          <p class="text-sm font-medium text-slate-300">Prepared by Dr. Ahmed Kaoud</p>
+        </div>
+      </div>
+      <span class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-slate-800/90 text-teal-300 border border-slate-700/80">
+        <span class="w-2 h-2 rounded-full bg-teal-400 animate-pulse"></span>
+        50 MCQs Ready
+      </span>
+    </header>
+
+    <!-- Main Dynamic Content -->
+    <main class="flex-1 flex flex-col justify-center">
+      <!-- ==================== 1. START MENU SCREEN ==================== -->
+      <section id="start-screen" class="screen space-y-6">
+        <div class="bg-[#0f172a]/90 backdrop-blur-sm border border-[#1e2f4f] rounded-2xl p-6 sm:p-8 shadow-2xl shadow-black/40">
+          <div class="max-w-2xl">
+            <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight text-white leading-tight">
+              Early Childhood Caries &amp; Rampant Caries
+            </h1>
+            <p class="mt-2 text-base sm:text-lg font-medium text-cyan-300">
+              Prepared by Dr. Ahmed Kaoud
+            </p>
+          </div>
+
+          <!-- Quiz Stats -->
+          <div class="flex justify-center mt-6">
+            <div class="bg-slate-900/80 border border-slate-800 rounded-xl px-8 py-4 text-center min-w-[160px]">
+              <div class="text-2xl sm:text-3xl font-bold text-white" id="stat-selected-count">50</div>
+              <div class="text-xs font-medium text-slate-400 mt-1">Questions</div>
+            </div>
+          </div>
+
+          <!-- Section Selector -->
+          <div class="mt-7">
+            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-3">
+              Select Exam Section
+            </label>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3" id="section-selector">
+              <button
+                type="button"
+                data-section="all"
+                class="section-card text-left p-4 rounded-xl border-2 border-teal-500 bg-teal-500/10 transition-all focus:outline-none"
+              >
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-semibold text-white text-sm">All Questions (50)</span>
+                  <span class="w-3 h-3 rounded-full bg-teal-400 section-dot shrink-0"></span>
+                </div>
+                <p class="text-xs text-slate-400 mt-1">Complete comprehensive quiz</p>
+              </button>
+
+              <button
+                type="button"
+                data-section="definitions"
+                class="section-card text-left p-4 rounded-xl border border-slate-700/80 bg-slate-900/60 hover:border-slate-600 transition-all focus:outline-none"
+              >
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-semibold text-slate-200 text-sm">Definitions &amp; Diagnosis (6)</span>
+                  <span class="w-3 h-3 rounded-full bg-slate-700 section-dot shrink-0"></span>
+                </div>
+                <p class="text-xs text-slate-400 mt-1">AAPD criteria &amp; dmf scoring</p>
+              </button>
+
+              <button
+                type="button"
+                data-section="etiology"
+                class="section-card text-left p-4 rounded-xl border border-slate-700/80 bg-slate-900/60 hover:border-slate-600 transition-all focus:outline-none"
+              >
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-semibold text-slate-200 text-sm">Etiology &amp; Clinical Picture (8)</span>
+                  <span class="w-3 h-3 rounded-full bg-slate-700 section-dot shrink-0"></span>
+                </div>
+                <p class="text-xs text-slate-400 mt-1">Microbes, pooling &amp; tongue effect</p>
+              </button>
+
+              <button
+                type="button"
+                data-section="stages"
+                class="section-card text-left p-4 rounded-xl border border-slate-700/80 bg-slate-900/60 hover:border-slate-600 transition-all focus:outline-none"
+              >
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-semibold text-slate-200 text-sm">Developmental Stages (6)</span>
+                  <span class="w-3 h-3 rounded-full bg-slate-700 section-dot shrink-0"></span>
+                </div>
+                <p class="text-xs text-slate-400 mt-1">Initial, damaged, deep &amp; arrested</p>
+              </button>
+
+              <button
+                type="button"
+                data-section="prevention-management"
+                class="section-card text-left p-4 rounded-xl border border-slate-700/80 bg-slate-900/60 hover:border-slate-600 transition-all focus:outline-none"
+              >
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-semibold text-slate-200 text-sm">Prevention &amp; Management (19)</span>
+                  <span class="w-3 h-3 rounded-full bg-slate-700 section-dot shrink-0"></span>
+                </div>
+                <p class="text-xs text-slate-400 mt-1">Counseling, ITR, SDF &amp; SMART</p>
+              </button>
+
+              <button
+                type="button"
+                data-section="rampant"
+                class="section-card text-left p-4 rounded-xl border border-slate-700/80 bg-slate-900/60 hover:border-slate-600 transition-all focus:outline-none"
+              >
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-semibold text-slate-200 text-sm">Rampant Caries (11)</span>
+                  <span class="w-3 h-3 rounded-full bg-slate-700 section-dot shrink-0"></span>
+                </div>
+                <p class="text-xs text-slate-400 mt-1">Rapid decay &amp; medical links</p>
+              </button>
+            </div>
+          </div>
+
+          <!-- Option Toggles -->
+          <div class="mt-7 pt-6 border-t border-slate-800/80">
+            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-3">
+              Quiz Preferences
+            </label>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <!-- Shuffle Questions -->
+              <div class="flex items-center justify-between bg-slate-900/70 border border-slate-800 rounded-xl p-3.5">
+                <div>
+                  <div class="text-sm font-semibold text-slate-200">Shuffle Questions</div>
+                  <div class="text-[11px] text-slate-400">Randomize order</div>
+                </div>
+                <div class="relative inline-block w-11 h-6 shrink-0">
+                  <input type="checkbox" id="toggle-shuffle" class="toggle-checkbox sr-only" />
+                  <label for="toggle-shuffle" class="toggle-label block w-11 h-6 rounded-full bg-slate-700 cursor-pointer transition-colors">
+                    <span class="toggle-dot block w-4 h-4 mt-1 ml-1 rounded-full bg-white shadow transform transition-transform"></span>
+                  </label>
+                </div>
+              </div>
+
+              <!-- Show Timer -->
+              <div class="flex items-center justify-between bg-slate-900/70 border border-slate-800 rounded-xl p-3.5">
+                <div>
+                  <div class="text-sm font-semibold text-slate-200">Show Timer</div>
+                  <div class="text-[11px] text-slate-400">Track elapsed time</div>
+                </div>
+                <div class="relative inline-block w-11 h-6 shrink-0">
+                  <input type="checkbox" id="toggle-timer" class="toggle-checkbox sr-only" checked />
+                  <label for="toggle-timer" class="toggle-label block w-11 h-6 rounded-full bg-slate-700 cursor-pointer transition-colors">
+                    <span class="toggle-dot block w-4 h-4 mt-1 ml-1 rounded-full bg-white shadow transform transition-transform"></span>
+                  </label>
+                </div>
+              </div>
+
+              <!-- Instant Feedback Mode -->
+              <div class="flex items-center justify-between bg-slate-900/70 border border-slate-800 rounded-xl p-3.5">
+                <div>
+                  <div class="text-sm font-semibold text-slate-200">Instant Feedback</div>
+                  <div class="text-[11px] text-slate-400">Reveal on click</div>
+                </div>
+                <div class="relative inline-block w-11 h-6 shrink-0">
+                  <input type="checkbox" id="toggle-instant" class="toggle-checkbox sr-only" checked />
+                  <label for="toggle-instant" class="toggle-label block w-11 h-6 rounded-full bg-slate-700 cursor-pointer transition-colors">
+                    <span class="toggle-dot block w-4 h-4 mt-1 ml-1 rounded-full bg-white shadow transform transition-transform"></span>
+                  </label>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Start Button -->
+          <div class="mt-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <p class="text-xs text-slate-400">
+              Keyboard shortcuts: <kbd class="px-1.5 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700">1–4</kbd> or
+              <kbd class="px-1.5 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700">A–D</kbd> to answer,
+              <kbd class="px-1.5 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700">Enter</kbd> /
+              <kbd class="px-1.5 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700">→</kbd> for next.
+            </p>
+            <button
+              id="start-quiz-btn"
+              type="button"
+              class="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-gradient-to-r from-teal-500 to-cyan-500 hover:from-teal-400 hover:to-cyan-400 text-slate-950 font-bold text-base shadow-lg shadow-teal-500/25 transition-all transform hover:-translate-y-0.5 focus:outline-none focus:ring-2 focus:ring-teal-400 focus:ring-offset-2 focus:ring-offset-slate-900"
+            >
+              Start Quiz →
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 2. ACTIVE QUIZ SCREEN ==================== -->
+      <section id="quiz-screen" class="screen hidden space-y-5">
+        <!-- Status Bar: Progress, Counter, Live Score, Timer -->
+        <div class="bg-[#0f172a]/90 border border-[#1e2f4f] rounded-2xl p-4 sm:p-5 shadow-xl">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+            <div class="flex items-center gap-3">
+              <span id="question-counter" class="text-sm sm:text-base font-bold text-white">
+                Question 1 of 50
+              </span>
+              <span id="question-section-badge" class="hidden sm:inline-block px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-cyan-500/10 text-cyan-300 border border-cyan-500/20">
+                Section
+              </span>
+            </div>
+            <div class="flex items-center gap-3 sm:gap-4">
+              <div class="flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-teal-300 bg-teal-500/10 px-3 py-1 rounded-full border border-teal-500/20">
+                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                </svg>
+                <span id="live-score">Score: 0</span>
+              </div>
+              <div id="timer-container" class="flex items-center gap-1.5 text-xs sm:text-sm font-mono font-semibold text-slate-200 bg-slate-800/90 px-3 py-1 rounded-full border border-slate-700">
+                <svg class="w-4 h-4 text-cyan-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                <span id="timer-display">00:00</span>
+              </div>
+            </div>
+          </div>
+          <!-- Progress Bar -->
+          <div class="w-full h-2.5 bg-slate-800 rounded-full overflow-hidden">
+            <div
+              id="progress-bar"
+              class="h-full bg-gradient-to-r from-teal-500 to-cyan-400 rounded-full transition-all duration-300 ease-out"
+              style="width: 2%"
+            ></div>
+          </div>
+        </div>
+
+        <!-- Question Card -->
+        <div class="bg-[#0f172a]/90 border border-[#1e2f4f] rounded-2xl p-5 sm:p-8 shadow-2xl shadow-black/40">
+          <h2 id="question-text" class="text-lg sm:text-xl font-bold text-white leading-relaxed mb-6">
+            Question text goes here...
+          </h2>
+
+          <!-- Answer Options -->
+          <div id="options-container" class="space-y-3">
+            <!-- Dynamically injected A, B, C, D buttons -->
+          </div>
+
+          <!-- Instant Feedback Banner -->
+          <div id="feedback-banner" class="hidden mt-5 p-4 rounded-xl border text-sm font-medium flex items-start gap-3">
+            <span id="feedback-icon" class="shrink-0 mt-0.5"></span>
+            <span id="feedback-text"></span>
+          </div>
+        </div>
+
+        <!-- Navigation Buttons -->
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+          <button
+            id="prev-btn"
+            type="button"
+            class="px-5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 disabled:opacity-40 disabled:cursor-not-allowed text-slate-200 font-semibold text-sm border border-slate-700 transition-colors"
+          >
+            ← Previous
+          </button>
+
+          <button
+            id="finish-btn"
+            type="button"
+            class="px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-rose-500/20 text-rose-300 border border-rose-500/30 font-semibold text-sm transition-colors"
+          >
+            Finish Quiz
+          </button>
+
+          <button
+            id="next-btn"
+            type="button"
+            class="px-6 py-2.5 rounded-xl bg-gradient-to-r from-teal-500 to-cyan-500 hover:from-teal-400 hover:to-cyan-400 text-slate-950 font-bold text-sm shadow-lg shadow-teal-500/20 transition-all"
+          >
+            Next →
+          </button>
+        </div>
+      </section>
+
+      <!-- ==================== 3. RESULTS SCREEN ==================== -->
+      <section id="results-screen" class="screen hidden space-y-6">
+        <div class="bg-[#0f172a]/90 border border-[#1e2f4f] rounded-2xl p-6 sm:p-8 shadow-2xl shadow-black/40">
+          <div class="flex flex-col md:flex-row items-center gap-8">
+            <!-- Circular Score Gauge -->
+            <div class="relative w-40 h-40 shrink-0">
+              <svg class="w-full h-full -rotate-90" viewBox="0 0 120 120">
+                <circle
+                  cx="60"
+                  cy="60"
+                  r="52"
+                  fill="none"
+                  stroke="#1e2f4f"
+                  stroke-width="10"
+                />
+                <circle
+                  id="score-ring-circle"
+                  cx="60"
+                  cy="60"
+                  r="52"
+                  fill="none"
+                  stroke="#14b8a6"
+                  stroke-width="10"
+                  stroke-linecap="round"
+                  stroke-dasharray="326.73"
+                  stroke-dashoffset="326.73"
+                />
+              </svg>
+              <div class="absolute inset-0 flex flex-col items-center justify-center">
+                <span id="final-percentage" class="text-3xl font-extrabold text-white">0%</span>
+                <span id="final-fraction" class="text-xs font-medium text-slate-400 mt-0.5">0 / 50</span>
+              </div>
+            </div>
+
+            <!-- Summary Info -->
+            <div class="flex-1 text-center md:text-left space-y-3">
+              <h2 class="text-2xl sm:text-3xl font-extrabold text-white" id="results-heading">
+                Exam Completed!
+              </h2>
+              <p class="text-sm text-slate-400" id="results-subtitle">
+                Review your performance below and revisit any missed concepts.
+              </p>
+
+              <!-- Stats Row -->
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
+                <div class="bg-slate-900/80 border border-slate-800 rounded-xl p-3">
+                  <div id="stat-correct" class="text-lg font-bold text-emerald-400">0</div>
+                  <div class="text-[11px] text-slate-400">Correct</div>
+                </div>
+                <div class="bg-slate-900/80 border border-slate-800 rounded-xl p-3">
+                  <div id="stat-incorrect" class="text-lg font-bold text-rose-400">0</div>
+                  <div class="text-[11px] text-slate-400">Incorrect</div>
+                </div>
+                <div class="bg-slate-900/80 border border-slate-800 rounded-xl p-3">
+                  <div id="stat-skipped" class="text-lg font-bold text-amber-400">0</div>
+                  <div class="text-[11px] text-slate-400">Skipped</div>
+                </div>
+                <div class="bg-slate-900/80 border border-slate-800 rounded-xl p-3">
+                  <div id="stat-time" class="text-lg font-bold text-cyan-400 font-mono">00:00</div>
+                  <div class="text-[11px] text-slate-400">Time Taken</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="mt-7 pt-6 border-t border-slate-800 flex flex-wrap items-center justify-center md:justify-start gap-3">
+            <button
+              id="retake-btn"
+              type="button"
+              class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-teal-500 to-cyan-500 hover:from-teal-400 hover:to-cyan-400 text-slate-950 font-bold text-sm shadow-lg shadow-teal-500/20 transition-all"
+            >
+              Restart Quiz
+            </button>
+            <button
+              id="review-missed-btn"
+              type="button"
+              class="px-5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-amber-300 border border-amber-500/30 font-semibold text-sm transition-colors"
+            >
+              Review Missed Questions
+            </button>
+            <button
+              id="back-menu-btn"
+              type="button"
+              class="px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-700 font-semibold text-sm transition-colors"
+            >
+              Return to Menu
+            </button>
+          </div>
+        </div>
+
+        <!-- Question-by-Question Review List -->
+        <div class="bg-[#0f172a]/90 border border-[#1e2f4f] rounded-2xl p-5 sm:p-6 shadow-xl">
+          <div class="flex items-center justify-between mb-4">
+            <h3 class="text-base sm:text-lg font-bold text-white" id="review-list-title">
+              Detailed Answer Review
+            </h3>
+            <span id="review-count-badge" class="text-xs font-medium text-slate-400 bg-slate-800 px-2.5 py-1 rounded-full">
+              50 items
+            </span>
+          </div>
+          <div id="review-list" class="space-y-3">
+            <!-- Dynamically populated review cards -->
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="mt-8 pt-4 border-t border-slate-800/60 text-center text-xs text-slate-500">
+      Early Childhood Caries &amp; Rampant Caries &bull; Prepared by Dr. Ahmed Kaoud
+    </footer>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. COMPLETE QUESTION BANK (ALL 50 QUESTIONS WITH EXACT ANSWERS)
+    // =========================================================================
+    const QUESTION_BANK = [
+      // --- Section 1: Definitions & Diagnosis (6 Questions) ---
+      {
+        id: 1,
+        section: 'definitions',
+        sectionLabel: 'Definitions & Diagnosis',
+        question: 'According to the American Academy of Pediatric Dentistry (AAPD), Early Childhood Caries (ECC) is defined as the presence of one or more decayed, missing, or filled tooth surfaces in any primary tooth in a child under what age?',
+        options: ['3 years.', '4 years.', '5 years.', '6 years.'],
+        correct: '6 years.'
+      },
+      {
+        id: 2,
+        section: 'definitions',
+        sectionLabel: 'Definitions & Diagnosis',
+        question: 'A 2-year-old child presents with a single non-cavitated white spot lesion on the smooth labial surface of tooth #51. How should this condition be classified according to AAPD guidelines?',
+        options: ['Incipient adult caries.', 'Severe Early Childhood Caries.', 'Rampant dental caries.', 'Normal enamel hypoplasia.'],
+        correct: 'Severe Early Childhood Caries.'
+      },
+      {
+        id: 3,
+        section: 'definitions',
+        sectionLabel: 'Definitions & Diagnosis',
+        question: 'Which dmf score threshold qualifies a 4-year-old child for a diagnosis of Severe Early Childhood Caries (S-ECC)?',
+        options: ['dmf score >= 3.', 'dmf score >= 4.', 'dmf score >= 5.', 'dmf score >= 6.'],
+        correct: 'dmf score >= 5.'
+      },
+      {
+        id: 31,
+        section: 'definitions',
+        sectionLabel: 'Definitions & Diagnosis',
+        question: 'Which of the following was the most commonly used historical name for Early Childhood Caries?',
+        options: ['Nursing-Bottle Caries.', 'Senile Root Caries.', 'Adolescent Pit Caries.', 'Juvenile Fluorosis Syndrome.'],
+        correct: 'Nursing-Bottle Caries.'
+      },
+      {
+        id: 32,
+        section: 'definitions',
+        sectionLabel: 'Definitions & Diagnosis',
+        question: 'According to the AAPD, how are non-cavitated white spot lesions counted in the general definition of ECC for children under age 6?',
+        options: ['They are excluded completely.', 'They are counted as decayed.', 'They are counted as filled.', 'They are counted as missing.'],
+        correct: 'They are counted as decayed.'
+      },
+      {
+        id: 48,
+        section: 'definitions',
+        sectionLabel: 'Definitions & Diagnosis',
+        question: "Which characteristic accurately describes the 'dmf' score used in diagnosing Severe Early Childhood Caries?",
+        options: ['Deep, moderate, and flat lesions.', 'Decayed, missing, and filled surfaces.', 'Dentin, marrow, and fissure depth.', 'Dietary, microbial, and fluoride index.'],
+        correct: 'Decayed, missing, and filled surfaces.'
+      },
+
+      // --- Section 2: Etiology & Clinical Picture (8 Questions) ---
+      {
+        id: 4,
+        section: 'etiology',
+        sectionLabel: 'Etiology & Clinical Picture',
+        question: 'Which microorganism has the strongest association with the initiation and etiology of Early Childhood Caries?',
+        options: ['Actinomyces viscosus.', 'Streptococcus mutans.', 'Porphyromonas gingivalis.', 'Candida albicans.'],
+        correct: 'Streptococcus mutans.'
+      },
+      {
+        id: 5,
+        section: 'etiology',
+        sectionLabel: 'Etiology & Clinical Picture',
+        question: 'What is the primary physiological reason that mandibular incisors usually remain sound in children with Early Childhood Caries?',
+        options: ['Thicker enamel layer on lower teeth.', 'Protective coverage by the body of the tongue.', 'Higher fluoride concentration in mandibular saliva.', 'Lower bacterial adhesion on lingual surfaces.'],
+        correct: 'Protective coverage by the body of the tongue.'
+      },
+      {
+        id: 6,
+        section: 'etiology',
+        sectionLabel: 'Etiology & Clinical Picture',
+        question: 'During sleep, which combination of events directly accelerates demineralization around the maxillary anterior teeth in ECC?',
+        options: ['Pooled liquid and decreased salivary flow.', 'Increased salivary buffering and mouth breathing.', 'Accelerated tongue thrusting and bruxism.', 'Elevated oral pH and nocturnal swallowing.'],
+        correct: 'Pooled liquid and decreased salivary flow.'
+      },
+      {
+        id: 7,
+        section: 'etiology',
+        sectionLabel: 'Etiology & Clinical Picture',
+        question: 'Why are pediatric liquid syrups considered an aggravating factor for Early Childhood Caries in children with chronic illnesses?',
+        options: ['They permanently stain tooth enamel.', 'They cause severe enamel fluorosis.', 'They contain high concentrations of sweetening agents.', 'They stimulate excessive gingival hyperplasia.'],
+        correct: 'They contain high concentrations of sweetening agents.'
+      },
+      {
+        id: 8,
+        section: 'etiology',
+        sectionLabel: 'Etiology & Clinical Picture',
+        question: "A concerned mother states that her 3-year-old's teeth erupted already decayed due to calcium deficiency and wants to start calcium supplements. What is the most appropriate clinical response?",
+        options: ['Prescribe high-dose vitamin D and calcium.', 'Recommend switching to dairy-free formula only.', 'Agree and defer dental care until age 6.', 'Explain it is caused by feeding habits.'],
+        correct: 'Explain it is caused by feeding habits.'
+      },
+      {
+        id: 33,
+        section: 'etiology',
+        sectionLabel: 'Etiology & Clinical Picture',
+        question: 'Which carbohydrate present in both human and bovine milk can become cariogenic when allowed to stagnate on teeth for long periods?',
+        options: ['Cellulose.', 'Glycogen.', 'Lactose.', 'Starch.'],
+        correct: 'Lactose.'
+      },
+      {
+        id: 34,
+        section: 'etiology',
+        sectionLabel: 'Etiology & Clinical Picture',
+        question: 'Besides the four maxillary incisors, which other primary teeth can exhibit caries in prolonged ECC cases, though usually less severely?',
+        options: ['Mandibular central incisors only.', 'Permanent first molars only.', 'Permanent premolars.', 'Canines and primary molars.'],
+        correct: 'Canines and primary molars.'
+      },
+      {
+        id: 35,
+        section: 'etiology',
+        sectionLabel: 'Etiology & Clinical Picture',
+        question: 'Which infant feeding practice directly involves dipping an oral comfort item in a sweet substance before bedtime?',
+        options: ['Pacifier covered with honey or jam.', 'Breastfeeding while sitting upright.', 'Drinking plain water from a cup.', 'Wiping gums with wet gauze.'],
+        correct: 'Pacifier covered with honey or jam.'
+      },
+
+      // --- Section 3: Developmental Stages (6 Questions) ---
+      {
+        id: 9,
+        section: 'stages',
+        sectionLabel: 'Developmental Stages',
+        question: 'In the initial (reversible) developmental stage of Early Childhood Caries, what is the hallmark clinical finding?',
+        options: ['Cervical chalky white demineralization.', 'Deep brown dentin cavitation.', 'Spontaneous nocturnal pulp pain.', 'Fractured incisal edges.'],
+        correct: 'Cervical chalky white demineralization.'
+      },
+      {
+        id: 10,
+        section: 'stages',
+        sectionLabel: 'Developmental Stages',
+        question: 'During which developmental stage of ECC do parents typically first notice the condition, and the child begins complaining of pain with cold food?',
+        options: ['Initial (reversible) stage.', 'Damaged stage.', 'Traumatic stage.', 'Arrested caries stage.'],
+        correct: 'Damaged stage.'
+      },
+      {
+        id: 11,
+        section: 'stages',
+        sectionLabel: 'Developmental Stages',
+        question: 'Which clinical presentation specifically characterizes Stage III (Deep lesion stage) of Early Childhood Caries?',
+        options: ['Painless white spot lesions.', 'Fractured remaining roots only.', 'Spontaneous pain and pulpitis symptoms.', 'Hardened dark black enamel.'],
+        correct: 'Spontaneous pain and pulpitis symptoms.'
+      },
+      {
+        id: 12,
+        section: 'stages',
+        sectionLabel: 'Developmental Stages',
+        question: 'Why does crown fracture occur in Stage IV (Traumatic stage) of ECC under relatively small masticatory forces?',
+        options: ['Primary teeth lack dentin support physiologically.', 'Root resorption finishes prematurely.', 'Salivary enzymes dissolve healthy enamel.', 'Extensive caries severely undermines tooth structure.'],
+        correct: 'Extensive caries severely undermines tooth structure.'
+      },
+      {
+        id: 13,
+        section: 'stages',
+        sectionLabel: 'Developmental Stages',
+        question: 'At which developmental stage(s) of Early Childhood Caries can the condition transition into Arrested Caries?',
+        options: ['Only during the initial stage.', 'Only after the traumatic stage.', 'During any of the previous stages.', 'Only during the damaged stage.'],
+        correct: 'During any of the previous stages.'
+      },
+      {
+        id: 14,
+        section: 'stages',
+        sectionLabel: 'Developmental Stages',
+        question: 'What visual color change indicates that an active ECC lesion has successfully transitioned into an arrested lesion?',
+        options: ['Chalky opaque white.', 'Dark brown to black.', 'Bright yellow to orange.', 'Translucent bluish gray.'],
+        correct: 'Dark brown to black.'
+      },
+
+      // --- Section 4: Prevention & Management (19 Questions) ---
+      {
+        id: 15,
+        section: 'prevention-management',
+        sectionLabel: 'Prevention & Management',
+        question: 'What is the most effective community-based approach emphasized in the lecture to reduce the high prevalence of ECC?',
+        options: ['National educational programs for mothers.', 'Mandatory extractions before age 3.', 'Distributing free calcium supplements.', 'Restricting dental visits until school age.'],
+        correct: 'National educational programs for mothers.'
+      },
+      {
+        id: 16,
+        section: 'prevention-management',
+        sectionLabel: 'Prevention & Management',
+        question: 'According to the AAPD guidelines cited in the PDF, when should a child have their first professional dental examination?',
+        options: ['At age 3 years.', 'At or before age 1 year.', 'At age 6 years.', 'After all primary molars erupt.'],
+        correct: 'At or before age 1 year.'
+      },
+      {
+        id: 17,
+        section: 'prevention-management',
+        sectionLabel: 'Prevention & Management',
+        question: 'At approximately what age should a mother wean her child from the bottle or nursing to a cup according to the dietary counseling guidelines?',
+        options: ['6 to 8 months.', '24 to 30 months.', '12 to 15 months.', '3 to 4 years.'],
+        correct: '12 to 15 months.'
+      },
+      {
+        id: 18,
+        section: 'prevention-management',
+        sectionLabel: 'Prevention & Management',
+        question: 'What is the mandatory first step in treating a child who already presents with extensive Early Childhood Caries?',
+        options: ['Immediate extraction of all anterior teeth.', 'Placing permanent composite restorations first.', 'Scheduling orthodontic expansion.', 'Cessation of the abnormal feeding habit.'],
+        correct: 'Cessation of the abnormal feeding habit.'
+      },
+      {
+        id: 19,
+        section: 'prevention-management',
+        sectionLabel: 'Prevention & Management',
+        question: 'Using the Atraumatic Restorative Treatment (ART) approach as a temporary measure to stabilize multiple active ECC lesions is referred to by what term?',
+        options: ['Interim Therapeutic Restoration (ITR).', 'Definitive Pulp Capping.', 'Preventive Resin Restoration (PRR).', 'Full Mouth Rehabilitation.'],
+        correct: 'Interim Therapeutic Restoration (ITR).'
+      },
+      {
+        id: 20,
+        section: 'prevention-management',
+        sectionLabel: 'Prevention & Management',
+        question: 'Which restorative material is recommended to fill cavities after gross excavation of soft caries during the ITR stabilization step?',
+        options: ['Dental amalgam.', 'Glass ionomer cement.', 'Zinc oxide eugenol only.', 'Unfilled resin sealant.'],
+        correct: 'Glass ionomer cement.'
+      },
+      {
+        id: 21,
+        section: 'prevention-management',
+        sectionLabel: 'Prevention & Management',
+        question: 'What is the primary mechanism of action of Silver Diamine Fluoride (SDF) when applied to active ECC lesions?',
+        options: ['Silver bleaches enamel and fluoride numbs nerves.', 'It mechanically seals dentin without chemical action.', 'Fluoride remineralizes and silver kills bacteria.', 'It dissolves carious dentin completely.'],
+        correct: 'Fluoride remineralizes and silver kills bacteria.'
+      },
+      {
+        id: 22,
+        section: 'prevention-management',
+        sectionLabel: 'Prevention & Management',
+        question: 'When a clinician applies Glass Ionomer Cement directly over an SDF-treated carious lesion, what is this technique called?',
+        options: ['ART technique.', 'ITR technique.', 'Hall technique.', 'SMART technique.'],
+        correct: 'SMART technique.'
+      },
+      {
+        id: 23,
+        section: 'prevention-management',
+        sectionLabel: 'Prevention & Management',
+        question: 'For a high-caries-risk pediatric patient with primary molar cavities involving the pulp, what is the recommended definitive restoration after pulp therapy?',
+        options: ['Stainless-steel crown.', 'Simple Class I amalgam.', 'Temporary zinc phosphate cement.', 'Pit and fissure sealant.'],
+        correct: 'Stainless-steel crown.'
+      },
+      {
+        id: 24,
+        section: 'prevention-management',
+        sectionLabel: 'Prevention & Management',
+        question: 'Which clinical situation most strongly justifies performing dental rehabilitation for ECC under general anesthesia (GA)?',
+        options: ['A single white spot lesion in a 5-year-old.', 'Extensive caries in a very young uncooperative child.', 'Routine fluoride application in a 4-year-old.', 'Small Class I cavity in a cooperative 6-year-old.'],
+        correct: 'Extensive caries in a very young uncooperative child.'
+      },
+      {
+        id: 36,
+        section: 'prevention-management',
+        sectionLabel: 'Prevention & Management',
+        question: 'What should a caregiver do immediately after feeding if an infant falls asleep while nursing?',
+        options: ['Offer a bottle of juice immediately.', 'Burp and then place in bed.', 'Give a sweetened pacifier.', 'Wait 2 hours before moving the child.'],
+        correct: 'Burp and then place in bed.'
+      },
+      {
+        id: 37,
+        section: 'prevention-management',
+        sectionLabel: 'Prevention & Management',
+        question: "What simple home oral hygiene measure should mothers perform on an infant's teeth gently after feeding?",
+        options: ['Use an adult medium-bristle toothbrush.', 'Rinse with alcohol-based mouthwash.', 'Wipe gently using clean gauze.', 'Apply pure lemon juice.'],
+        correct: 'Wipe gently using clean gauze.'
+      },
+      {
+        id: 38,
+        section: 'prevention-management',
+        sectionLabel: 'Prevention & Management',
+        question: 'Which public health measure provides systemic and topical fluoride to target an entire pediatric population simultaneously?',
+        options: ['Individually placed stainless steel crowns.', 'Silver diamine fluoride varnishes.', 'Dental floss distribution.', 'Water fluoridation.'],
+        correct: 'Water fluoridation.'
+      },
+      {
+        id: 39,
+        section: 'prevention-management',
+        sectionLabel: 'Prevention & Management',
+        question: 'What is the recommended preventive step for caries-free primary molars in a patient undergoing ECC treatment?',
+        options: ['Sealing pits and fissures.', 'Prophylactic root canal therapy.', 'Extracting them early.', 'Placing full-coverage crowns.'],
+        correct: 'Sealing pits and fissures.'
+      },
+      {
+        id: 40,
+        section: 'prevention-management',
+        sectionLabel: 'Prevention & Management',
+        question: 'For an uncooperative young child with 10 carious teeth, why is treating one tooth per visit over many months discouraged without prior stabilization?',
+        options: ['Primary teeth will heal on their own.', 'Pending lesions may reach the pulp.', 'It increases fluoride toxicity.', 'It violates AAPD age limits.'],
+        correct: 'Pending lesions may reach the pulp.'
+      },
+      {
+        id: 41,
+        section: 'prevention-management',
+        sectionLabel: 'Prevention & Management',
+        question: 'How does performing ITR help a tooth that has early reversible pulpitis?',
+        options: ['It completely removes the pulp tissue.', 'It permanently bleaches the crown.', 'It seals off pulpal stimuli.', 'It stops root development.'],
+        correct: 'It seals off pulpal stimuli.'
+      },
+      {
+        id: 42,
+        section: 'prevention-management',
+        sectionLabel: 'Prevention & Management',
+        question: 'What are the recommended definitive restorations for restorable anterior primary teeth after pulp therapy in ECC?',
+        options: ['Unbonded dental amalgam.', 'Glass ionomer temporary dressings.', 'Cast gold inlays.', 'Composite buildup restorations.'],
+        correct: 'Composite buildup restorations.'
+      },
+      {
+        id: 43,
+        section: 'prevention-management',
+        sectionLabel: 'Prevention & Management',
+        question: 'What step must follow the extraction of non-restorable remaining roots in a young child with ECC?',
+        options: ['Planning for a space maintainer.', 'Immediate fixed bridge placement.', 'No follow-up needed.', 'Scaling and root planing.'],
+        correct: 'Planning for a space maintainer.'
+      },
+      {
+        id: 47,
+        section: 'prevention-management',
+        sectionLabel: 'Prevention & Management',
+        question: 'Which of the following is considered a primary criterion in determining the specific treatment plan for a child with ECC?',
+        options: ['Child age, behavior, and lesion extent.', "Parent's occupation and hobby.", 'Tooth eruption order only.', "Child's height and weight."],
+        correct: 'Child age, behavior, and lesion extent.'
+      },
+
+      // --- Section 5: Rampant Caries (11 Questions) ---
+      {
+        id: 25,
+        section: 'rampant',
+        sectionLabel: 'Rampant Caries',
+        question: 'What is the key diagnostic rate of new carious lesions per year used to define Rampant Dental Caries?',
+        options: ['2 to 3 new lesions per year.', '4 to 5 new lesions per year.', '10 or more new lesions per year.', '6 to 8 new lesions per year.'],
+        correct: '10 or more new lesions per year.'
+      },
+      {
+        id: 26,
+        section: 'rampant',
+        sectionLabel: 'Rampant Caries',
+        question: 'Which clinical feature most reliably distinguishes Rampant Dental Caries from Early Childhood Caries?',
+        options: ['Involvement of maxillary central incisors.', 'Presence of white spot lesions.', 'Association with Streptococcus mutans.', 'Involvement of lower anterior teeth.'],
+        correct: 'Involvement of lower anterior teeth.'
+      },
+      {
+        id: 27,
+        section: 'rampant',
+        sectionLabel: 'Rampant Caries',
+        question: 'According to the lecture, why are children with Cerebral Palsy particularly prone to developing Rampant Dental Caries?',
+        options: ['Muscular impairment reduces mastication and clearance.', 'Enamel is completely absent at birth.', 'They produce excessive alkaline saliva.', 'They are immune to bacterial plaque.'],
+        correct: 'Muscular impairment reduces mastication and clearance.'
+      },
+      {
+        id: 28,
+        section: 'rampant',
+        sectionLabel: 'Rampant Caries',
+        question: 'Which class of medications can predispose a patient to Rampant Dental Caries by inducing xerostomia (reduced salivary flow)?',
+        options: ['NSAIDs and penicillin.', 'Antihistamines and antidepressants.', 'Topical fluoride gels.', 'Calcium channel blockers only.'],
+        correct: 'Antihistamines and antidepressants.'
+      },
+      {
+        id: 29,
+        section: 'rampant',
+        sectionLabel: 'Rampant Caries',
+        question: 'Which cancer treatment modality is specifically noted in both the lecture and PDF as a risk factor for Rampant Caries due to reduced salivary flow?',
+        options: ['Surgical excision.', 'Physical therapy.', 'Radiation therapy.', 'Cryotherapy.'],
+        correct: 'Radiation therapy.'
+      },
+      {
+        id: 30,
+        section: 'rampant',
+        sectionLabel: 'Rampant Caries',
+        question: 'What essential protective function does normal saliva provide that is lost in patients with xerostomia?',
+        options: ['Increasing bacterial fermentation.', 'Direct enamel demineralization.', 'Stimulating sugar cravings.', 'Acid buffering and remineralization.'],
+        correct: 'Acid buffering and remineralization.'
+      },
+      {
+        id: 44,
+        section: 'rampant',
+        sectionLabel: 'Rampant Caries',
+        question: 'Who originally defined Rampant Caries as a suddenly appearing, widespread, rapidly burrowing type of decay affecting normally immune teeth?',
+        options: ['Black.', 'Massler.', 'Angle.', 'McDonald.'],
+        correct: 'Massler.'
+      },
+      {
+        id: 45,
+        section: 'rampant',
+        sectionLabel: 'Rampant Caries',
+        question: 'When examining a patient with excessive decay, what crucial distinction must the dentist make regarding Rampant Caries?',
+        options: ['Primary versus permanent dentition only.', 'Male versus female susceptibility.', 'Sudden onset versus years of neglect.', 'Fluoridated versus unfluoridated paste.'],
+        correct: 'Sudden onset versus years of neglect.'
+      },
+      {
+        id: 46,
+        section: 'rampant',
+        sectionLabel: 'Rampant Caries',
+        question: 'Which statement is TRUE regarding the underlying biological mechanism of Rampant Dental Caries?',
+        options: ['It occurs only in malformed enamel.', 'The decay mechanism is completely different.', 'Bacteria are not involved.', 'Accelerating factors make it uncontrollable.'],
+        correct: 'Accelerating factors make it uncontrollable.'
+      },
+      {
+        id: 49,
+        section: 'rampant',
+        sectionLabel: 'Rampant Caries',
+        question: 'Why are autoimmune disorders listed as an etiological factor for Rampant Dental Caries?',
+        options: ['They directly dissolve enamel hydroxyapatite.', 'They increase tongue size.', 'They can reduce salivary flow.', 'They cause excessive calcium intake.'],
+        correct: 'They can reduce salivary flow.'
+      },
+      {
+        id: 50,
+        section: 'rampant',
+        sectionLabel: 'Rampant Caries',
+        question: 'Why is it clinically advantageous to target mothers at infant vaccination centers for ECC education?',
+        options: ['Vaccines cause dental caries.', 'Pediatric dentists are only found there.', 'Children receive free crowns there.', 'It reaches the community early.'],
+        correct: 'It reaches the community early.'
+      }
+    ];
+
+    // =========================================================================
+    // 2. STATE MANAGEMENT
+    // =========================================================================
+    let selectedSection = 'all';
+    let quizQuestions = [];
+    let currentIndex = 0;
+    let userAnswers = {}; // key: questionIndex, value: selectedOptionString
+    let shuffleEnabled = false;
+    let showTimer = true;
+    let instantFeedback = true;
+    let timerInterval = null;
+    let elapsedSeconds = 0;
+
+    // DOM Elements
+    const startScreen = document.getElementById('start-screen');
+    const quizScreen = document.getElementById('quiz-screen');
+    const resultsScreen = document.getElementById('results-screen');
+
+    const statSelectedCount = document.getElementById('stat-selected-count');
+    const sectionCards = document.querySelectorAll('.section-card');
+    const toggleShuffle = document.getElementById('toggle-shuffle');
+    const toggleTimer = document.getElementById('toggle-timer');
+    const toggleInstant = document.getElementById('toggle-instant');
+    const startQuizBtn = document.getElementById('start-quiz-btn');
+
+    const questionCounter = document.getElementById('question-counter');
+    const questionSectionBadge = document.getElementById('question-section-badge');
+    const liveScoreEl = document.getElementById('live-score');
+    const timerContainer = document.getElementById('timer-container');
+    const timerDisplay = document.getElementById('timer-display');
+    const progressBar = document.getElementById('progress-bar');
+    const questionText = document.getElementById('question-text');
+    const optionsContainer = document.getElementById('options-container');
+    const feedbackBanner = document.getElementById('feedback-banner');
+    const feedbackIcon = document.getElementById('feedback-icon');
+    const feedbackText = document.getElementById('feedback-text');
+    const prevBtn = document.getElementById('prev-btn');
+    const nextBtn = document.getElementById('next-btn');
+    const finishBtn = document.getElementById('finish-btn');
+
+    const scoreRingCircle = document.getElementById('score-ring-circle');
+    const finalPercentageEl = document.getElementById('final-percentage');
+    const finalFractionEl = document.getElementById('final-fraction');
+    const resultsHeading = document.getElementById('results-heading');
+    const resultsSubtitle = document.getElementById('results-subtitle');
+    const statCorrectEl = document.getElementById('stat-correct');
+    const statIncorrectEl = document.getElementById('stat-incorrect');
+    const statSkippedEl = document.getElementById('stat-skipped');
+    const statTimeEl = document.getElementById('stat-time');
+    const reviewListTitle = document.getElementById('review-list-title');
+    const reviewCountBadge = document.getElementById('review-count-badge');
+    const reviewList = document.getElementById('review-list');
+    const retakeBtn = document.getElementById('retake-btn');
+    const reviewMissedBtn = document.getElementById('review-missed-btn');
+    const backMenuBtn = document.getElementById('back-menu-btn');
+
+    // =========================================================================
+    // 3. HELPER FUNCTIONS
+    // =========================================================================
+    function formatTime(totalSec) {
+      const mins = Math.floor(totalSec / 60);
+      const secs = totalSec % 60;
+      return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+    }
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function getFilteredQuestions(section) {
+      if (section === 'all') return [...QUESTION_BANK];
+      return QUESTION_BANK.filter((q) => q.section === section);
+    }
+
+    function showScreen(screen) {
+      startScreen.classList.add('hidden');
+      quizScreen.classList.add('hidden');
+      resultsScreen.classList.add('hidden');
+      screen.classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function startTimer() {
+      stopTimer();
+      elapsedSeconds = 0;
+      timerDisplay.textContent = '00:00';
+      timerInterval = setInterval(() => {
+        elapsedSeconds++;
+        timerDisplay.textContent = formatTime(elapsedSeconds);
+      }, 1000);
+    }
+
+    function stopTimer() {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+    }
+
+    function calculateScore() {
+      let score = 0;
+      quizQuestions.forEach((q, idx) => {
+        if (userAnswers[idx] === q.correct) score++;
+      });
+      return score;
+    }
+
+    // =========================================================================
+    // 4. START MENU INTERACTIONS
+    // =========================================================================
+    sectionCards.forEach((card) => {
+      card.addEventListener('click', () => {
+        selectedSection = card.dataset.section;
+        sectionCards.forEach((c) => {
+          const isSelected = c === card;
+          c.classList.toggle('border-2', isSelected);
+          c.classList.toggle('border-teal-500', isSelected);
+          c.classList.toggle('bg-teal-500/10', isSelected);
+          c.classList.toggle('border', !isSelected);
+          c.classList.toggle('border-slate-700/80', !isSelected);
+          c.classList.toggle('bg-slate-900/60', !isSelected);
+          const dot = c.querySelector('.section-dot');
+          if (dot) {
+            dot.classList.toggle('bg-teal-400', isSelected);
+            dot.classList.toggle('bg-slate-700', !isSelected);
+          }
+        });
+        statSelectedCount.textContent = getFilteredQuestions(selectedSection).length;
+      });
+    });
+
+    function beginQuiz() {
+      shuffleEnabled = toggleShuffle.checked;
+      showTimer = toggleTimer.checked;
+      instantFeedback = toggleInstant.checked;
+
+      let questions = getFilteredQuestions(selectedSection);
+      if (shuffleEnabled) {
+        questions = shuffleArray(questions);
+      }
+
+      quizQuestions = questions;
+      currentIndex = 0;
+      userAnswers = {};
+
+      timerContainer.classList.toggle('hidden', !showTimer);
+      startTimer();
+      showScreen(quizScreen);
+      renderQuestion();
+    }
+
+    startQuizBtn.addEventListener('click', beginQuiz);
+
+    // =========================================================================
+    // 5. ACTIVE QUIZ RENDERING & INTERACTIONS
+    // =========================================================================
+    function renderQuestion() {
+      const q = quizQuestions[currentIndex];
+      const total = quizQuestions.length;
+      const selectedAnswer = userAnswers[currentIndex];
+      const isAnswered = selectedAnswer !== undefined;
+
+      // Update Header / Progress
+      questionCounter.textContent = `Question ${currentIndex + 1} of ${total}`;
+      questionSectionBadge.textContent = q.sectionLabel;
+      const progressPercent = ((currentIndex + 1) / total) * 100;
+      progressBar.style.width = `${progressPercent}%`;
+      liveScoreEl.textContent = `Score: ${calculateScore()}`;
+
+      // Question Text
+      questionText.textContent = q.question;
+
+      // Clear & Render Options
+      optionsContainer.innerHTML = '';
+      const letters = ['A', 'B', 'C', 'D'];
+
+      q.options.forEach((opt, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className =
+          'option-btn w-full text-left p-4 rounded-xl border border-slate-700/90 bg-slate-900/70 text-slate-200 flex items-center gap-3.5 focus:outline-none';
+
+        const letterBadge = document.createElement('span');
+        letterBadge.className =
+          'w-8 h-8 rounded-lg bg-slate-800 border border-slate-700 text-slate-300 font-bold text-sm flex items-center justify-center shrink-0 transition-colors';
+        letterBadge.textContent = letters[idx];
+
+        const labelText = document.createElement('span');
+        labelText.className = 'text-sm sm:text-base font-medium leading-snug flex-1';
+        labelText.textContent = opt;
+
+        btn.appendChild(letterBadge);
+        btn.appendChild(labelText);
+
+        // Apply state styling if answered
+        if (isAnswered) {
+          const isThisSelected = opt === selectedAnswer;
+          const isThisCorrect = opt === q.correct;
+
+          if (instantFeedback) {
+            btn.disabled = true;
+            btn.classList.add('cursor-default');
+            if (isThisCorrect) {
+              btn.className =
+                'option-btn w-full text-left p-4 rounded-xl border-2 border-emerald-500 bg-emerald-500/15 text-emerald-100 flex items-center gap-3.5 cursor-default';
+              letterBadge.className =
+                'w-8 h-8 rounded-lg bg-emerald-500 text-slate-950 font-bold text-sm flex items-center justify-center shrink-0';
+            } else if (isThisSelected && !isThisCorrect) {
+              btn.className =
+                'option-btn w-full text-left p-4 rounded-xl border-2 border-rose-500 bg-rose-500/15 text-rose-100 flex items-center gap-3.5 cursor-default';
+              letterBadge.className =
+                'w-8 h-8 rounded-lg bg-rose-500 text-white font-bold text-sm flex items-center justify-center shrink-0';
+            } else {
+              btn.classList.add('opacity-55');
+            }
+          } else {
+            // Non-instant feedback mode: just highlight chosen option
+            if (isThisSelected) {
+              btn.className =
+                'option-btn w-full text-left p-4 rounded-xl border-2 border-cyan-400 bg-cyan-500/15 text-white flex items-center gap-3.5';
+              letterBadge.className =
+                'w-8 h-8 rounded-lg bg-cyan-400 text-slate-950 font-bold text-sm flex items-center justify-center shrink-0';
+            }
+          }
+        }
+
+        btn.addEventListener('click', () => selectOption(opt));
+        optionsContainer.appendChild(btn);
+      });
+
+      // Instant Feedback Banner
+      if (isAnswered && instantFeedback) {
+        const correct = selectedAnswer === q.correct;
+        feedbackBanner.classList.remove('hidden');
+        if (correct) {
+          feedbackBanner.className =
+            'mt-5 p-4 rounded-xl border border-emerald-500/30 bg-emerald-500/10 text-emerald-200 text-sm font-medium flex items-start gap-3';
+          feedbackIcon.innerHTML =
+            '<svg class="w-5 h-5 text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>';
+          feedbackText.innerHTML = `<strong>Correct!</strong> Great clinical recall.`;
+        } else {
+          feedbackBanner.className =
+            'mt-5 p-4 rounded-xl border border-rose-500/30 bg-rose-500/10 text-rose-200 text-sm font-medium flex items-start gap-3';
+          feedbackIcon.innerHTML =
+            '<svg class="w-5 h-5 text-rose-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>';
+          feedbackText.innerHTML = `<strong>Incorrect.</strong> Correct answer: <span class="text-white font-semibold">${q.correct}</span>`;
+        }
+      } else {
+        feedbackBanner.classList.add('hidden');
+      }
+
+      // Navigation buttons
+      prevBtn.disabled = currentIndex === 0;
+      nextBtn.textContent = currentIndex === total - 1 ? 'Finish Quiz ✓' : 'Next →';
+    }
+
+    function selectOption(optionText) {
+      if (instantFeedback && userAnswers[currentIndex] !== undefined) return;
+      userAnswers[currentIndex] = optionText;
+      renderQuestion();
+    }
+
+    prevBtn.addEventListener('click', () => {
+      if (currentIndex > 0) {
+        currentIndex--;
+        renderQuestion();
+      }
+    });
+
+    nextBtn.addEventListener('click', () => {
+      if (currentIndex < quizQuestions.length - 1) {
+        currentIndex++;
+        renderQuestion();
+      } else {
+        finishQuiz();
+      }
+    });
+
+    finishBtn.addEventListener('click', finishQuiz);
+
+    // Keyboard Shortcuts (1-4, A-D, Enter / ArrowRight, ArrowLeft)
+    document.addEventListener('keydown', (e) => {
+      if (quizScreen.classList.contains('hidden')) return;
+
+      const key = e.key.toLowerCase();
+      const q = quizQuestions[currentIndex];
+      if (!q) return;
+
+      const keyMap = { '1': 0, '2': 1, '3': 2, '4': 3, a: 0, b: 1, c: 2, d: 3 };
+      if (key in keyMap) {
+        const optionIdx = keyMap[key];
+        if (q.options[optionIdx] !== undefined) {
+          selectOption(q.options[optionIdx]);
+        }
+      } else if (e.key === 'Enter' || e.key === 'ArrowRight') {
+        e.preventDefault();
+        nextBtn.click();
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        if (!prevBtn.disabled) prevBtn.click();
+      }
+    });
+
+    // =========================================================================
+    // 6. RESULTS SCREEN & REVIEW LIST
+    // =========================================================================
+    function finishQuiz() {
+      stopTimer();
+      const total = quizQuestions.length;
+      const correctCount = calculateScore();
+      let incorrectCount = 0;
+      let skippedCount = 0;
+      quizQuestions.forEach((q, idx) => {
+        if (userAnswers[idx] === undefined) {
+          skippedCount++;
+        } else if (userAnswers[idx] !== q.correct) {
+          incorrectCount++;
+        }
+      });
+      const missedCount = incorrectCount + skippedCount;
+      const percentage = total > 0 ? Math.round((correctCount / total) * 100) : 0;
+
+      // Update numbers
+      finalPercentageEl.textContent = `${percentage}%`;
+      finalFractionEl.textContent = `${correctCount} / ${total}`;
+      statCorrectEl.textContent = correctCount;
+      statIncorrectEl.textContent = incorrectCount;
+      statSkippedEl.textContent = skippedCount;
+      statTimeEl.textContent = formatTime(elapsedSeconds);
+
+      // Circular SVG Gauge animation
+      const circumference = 2 * Math.PI * 52; // ~326.73
+      const offset = circumference - (percentage / 100) * circumference;
+      scoreRingCircle.style.stroke = '#14b8a6';
+      setTimeout(() => {
+        scoreRingCircle.style.strokeDashoffset = offset;
+      }, 60);
+
+      // Summary Heading & Subtitle (No pass/fail threshold)
+      resultsHeading.textContent = percentage >= 85 ? 'Outstanding Performance!' : 'Exam Completed!';
+      resultsSubtitle.textContent =
+        'Review your performance below and revisit any missed concepts.';
+
+      // Reset review toggle button state
+      reviewMissedBtn.classList.toggle('hidden', missedCount === 0);
+      reviewMissedBtn.dataset.mode = 'all';
+      reviewMissedBtn.textContent = 'Review Missed Questions';
+
+      renderReviewList(false);
+      showScreen(resultsScreen);
+    }
+
+    function renderReviewList(missedOnly) {
+      reviewList.innerHTML = '';
+      const items = quizQuestions
+        .map((q, idx) => ({ q, idx, userAns: userAnswers[idx] }))
+        .filter((item) => (!missedOnly ? true : item.userAns !== item.q.correct));
+
+      reviewListTitle.textContent = missedOnly ? 'Missed Questions Review' : 'Detailed Answer Review';
+      reviewCountBadge.textContent = `${items.length} item${items.length === 1 ? '' : 's'}`;
+
+      if (items.length === 0) {
+        reviewList.innerHTML =
+          '<p class="text-sm text-emerald-400 text-center py-6">Perfect score! No missed questions to display.</p>';
+        return;
+      }
+
+      items.forEach(({ q, idx, userAns }) => {
+        const isCorrect = userAns === q.correct;
+        const card = document.createElement('div');
+        card.className = `p-4 rounded-xl border ${
+          isCorrect
+            ? 'border-emerald-500/25 bg-emerald-500/5'
+            : 'border-rose-500/30 bg-rose-500/5'
+        }`;
+
+        const userLabel =
+          userAns !== undefined
+            ? `<span class="${isCorrect ? 'text-emerald-300' : 'text-rose-300'} font-semibold">${userAns}</span>`
+            : `<span class="text-slate-400 italic">Not answered</span>`;
+
+        card.innerHTML = `
+          <div class="flex items-start justify-between gap-3 mb-2">
+            <p class="text-sm font-semibold text-white leading-snug">
+              <span class="text-slate-400 mr-1.5">Q${idx + 1}.</span>${q.question}
+            </p>
+            <span class="shrink-0 px-2 py-0.5 rounded-full text-[11px] font-bold ${
+              isCorrect
+                ? 'bg-emerald-500/20 text-emerald-300'
+                : 'bg-rose-500/20 text-rose-300'
+            }">
+              ${isCorrect ? 'Correct' : 'Missed'}
+            </span>
+          </div>
+          <div class="text-xs sm:text-sm space-y-1 mt-2 pl-2 border-l-2 ${
+            isCorrect ? 'border-emerald-500/50' : 'border-rose-500/50'
+          }">
+            <div class="text-slate-400">Your answer: ${userLabel}</div>
+            ${
+              !isCorrect
+                ? `<div class="text-slate-400">Correct answer: <span class="text-emerald-300 font-semibold">${q.correct}</span></div>`
+                : ''
+            }
+          </div>
+        `;
+        reviewList.appendChild(card);
+      });
+    }
+
+    reviewMissedBtn.addEventListener('click', () => {
+      const showingMissed = reviewMissedBtn.dataset.mode === 'missed';
+      if (showingMissed) {
+        reviewMissedBtn.dataset.mode = 'all';
+        reviewMissedBtn.textContent = 'Review Missed Questions';
+        renderReviewList(false);
+      } else {
+        reviewMissedBtn.dataset.mode = 'missed';
+        reviewMissedBtn.textContent = 'Show All Questions';
+        renderReviewList(true);
+      }
+    });
+
+    retakeBtn.addEventListener('click', () => {
+      scoreRingCircle.style.strokeDashoffset = '326.73';
+      beginQuiz();
+    });
+
+    backMenuBtn.addEventListener('click', () => {
+      stopTimer();
+      scoreRingCircle.style.strokeDashoffset = '326.73';
+      showScreen(startScreen);
+    });
+  </script>
+</body>
+</html>
